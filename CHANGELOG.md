@@ -1,5 +1,17 @@
 # 变更记录
 
+## v1.0.1 — 2026-12-23
+
+包内版本 V1.0.1。规则、阈值与统计口径与 V1.0 完全一致，只补离线样例与在线采集的可移植性。
+
+- 新增包内 `examples/multi-product`（20261222 三品种同日）与 `examples/cu-gap`（20260923 CU2611 仓单缺报日），各含 `input.json`、`request.md` 与 `expected/` 四份期望输出，都是固定历史样例的脱敏字段子集。
+- `scripts/fetch.mjs` 改用 Node 内置 fetch 直连本机 `/api/pandaMcp/databaseFetch` 与 `/api/pandaMcp/databaseQuery`，不再默认加载外部 `client.mjs`。地址优先级 `QS_BASE_URL` / `QUANTSTUDIO_BASE_URL` > `config.json` 的 `baseUrl` > 缺省 `http://127.0.0.1:3097`，只接受 `http://127.0.0.1:<port>`，显式 `QS_CLIENT_MJS` 仍兼容。
+- 采集报错改为固定安全提示，不回显输入地址原文，也不输出远端原始错误文本。
+- `SKILL.md` 增加离线样例跑法（`--input` 优先，不需要联网、Node 或个人路径），`README.md` 更新下载链接、样例链接、依赖与客户端说明。
+- `tests/smoke.py` 保留原四项，新增两组样例的离线复跑与逐文件比对。
+
+不附客户端与令牌，也不升级本机已安装版本。样本边界与限制同 v1.0.0。
+
 ## v1.0.0 — 2026-12-23
 
 首个公开版本。包内版本 V1.0 的 10 个文件原样收录，未改规则、未改数据、未调参。

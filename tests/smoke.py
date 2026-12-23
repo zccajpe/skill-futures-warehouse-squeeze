@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """tests/smoke.py — 公开版冒烟自检（只用 Python 3 标准库，不联网，输出只写临时目录）。
 
-校验实际功能：全样本复盘、豆粕 M2309 的首警与仓单报零缺报、CU2611 在 20260923 的离线回放、SR1801 案例。
+校验实际功能：全样本复盘、豆粕 M2309 的首警与仓单报零缺报、CU2611 在 20260923 的离线回放、SR1801 案例，
+以及包内 examples 两组固定样例的离线复跑与 expected 比对。
 用法：python3 -B tests/smoke.py [解压后的包根]，任一步失败打印 FAIL 并以非零退出码结束。
 """
 import csv
@@ -35,6 +36,11 @@ def run(pkg, script, *args, cwd):
 def rows(path):
     with open(path, encoding="utf-8-sig", newline="") as fh:
         return list(csv.DictReader(fh))
+
+
+def read_text(path):
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
 
 
 def check_full_sample(pkg, tmp):
@@ -91,12 +97,28 @@ def check_case(pkg, tmp):
     need(os.path.isfile(os.path.join(out, "案例.md")), "缺 案例.md")
 
 
+def check_example(pkg, tmp, name, date, n_board, n_review, n_spread):
+    """离线复跑包内固定样例，四个输出文件与 examples/<name>/expected/ 逐个比对（只规范行尾换行）。"""
+    ex = os.path.join(pkg, "examples", name)
+    out = os.path.join(tmp, "ex-" + name)
+    run(pkg, "scan.py", "--date", date, "--input", os.path.join(ex, "input.json"), "--out", out, cwd=tmp)
+    for f in ("看板.md", "看板.csv", "重点复核清单.csv", "月差观察清单.csv"):
+        got = read_text(os.path.join(out, f)).replace("\r\n", "\n").rstrip("\n")
+        want = read_text(os.path.join(ex, "expected", f)).replace("\r\n", "\n").rstrip("\n")
+        need(got == want, "%s/%s 与 expected 不一致" % (name, f))
+    for f, n in (("看板.csv", n_board), ("重点复核清单.csv", n_review), ("月差观察清单.csv", n_spread)):
+        got = len(rows(os.path.join(out, f)))
+        need(got == n, "%s/%s 应 %d 行，实际 %d" % (name, f, n, got))
+
+
 def main(argv):
     pkg = os.path.abspath(argv[1]).rstrip(os.sep) if len(argv) > 1 else DEFAULT_PKG
     need(os.path.isfile(os.path.join(pkg, "SKILL.md")), "不是技能包根，缺 SKILL.md：%s" % pkg)
     print("package: %s" % pkg)
     checks = [("full-sample", check_full_sample), ("m2309", check_m2309),
-              ("replay-cu2611-20260923", check_replay), ("case-sr1801", check_case)]
+              ("replay-cu2611-20260923", check_replay), ("case-sr1801", check_case),
+              ("example-multi-product", lambda k, t: check_example(k, t, "multi-product", "20261222", 57, 0, 3)),
+              ("example-cu-gap", lambda k, t: check_example(k, t, "cu-gap", "20260923", 5, 1, 1))]
     with tempfile.TemporaryDirectory(prefix="ws-smoke-") as tmp:
         for name, fn in checks:
             try:

@@ -5,7 +5,8 @@ description: 商品期货交割压力与月差机会分析专家：面向 CU、M
 
 # 商品期货交割压力与月差机会分析专家
 
-V1.0 · 本地原生 Skill，技术 ID `skill-futures-warehouse-squeeze` · 只读研究：不下单、不接交易接口、不装定时监控、不改技能包与平台。
+V1.0.1 · 本地原生 Skill，技术 ID `skill-futures-warehouse-squeeze` · 只读研究：不下单、不接交易接口、不装定时监控、不改技能包与平台。
+规则与统计口径与 V1.0 相同：V1.0.1 只加了包内两组固定离线样例与内置的在线传输，不改任何判据、阈值或数据。
 
 ## 何时用
 
@@ -13,6 +14,22 @@ V1.0 · 本地原生 Skill，技术 ID `skill-futures-warehouse-squeeze` · 只�
 - 有人说"某个近月可能要被逼仓"，想按固定规则核对当时可见的仓单、持仓与月差事实。
 - 手里有近月空头，想复核要不要提前移仓、早移与等到 D-5 的差别（本技能只给复核提示，不替你决定）。
 - 想回看某一天当时能看到什么（例如 20260923 的 CU2611），或做 2021-03 至 2026-12 的逐月复盘与证据案例查询。
+
+## 先跑通离线样例（不用联网、不用 Node、不用任何个人路径）
+
+包内自带两组**固定历史样例**，只读包内 `examples/`，用 `--input` 走离线扫描最省事。在解压后的技能包根执行：
+
+```sh
+cd <解压后的技能包根>          # 例如 quantskills-drafts/skill/skill-futures-warehouse-squeeze
+python3 -B scripts/scan.py --date 20261222 --input examples/multi-product/input.json --out ../output/ws-example-multi-product
+python3 -B scripts/scan.py --date 20260923 --input examples/cu-gap/input.json --out ../output/ws-example-cu-gap
+```
+
+- `examples/multi-product`：20261222 的 CU / RB / M 同日看板（重点复核清单为空，月差观察 3 行）。
+- `examples/cu-gap`：20260923 的 CU2611 仓单缺报日（保留已有复核，首警不是当天新增，当日 H 记「未知」）。
+- 每组含 `input.json`、`request.md` 与 `expected/` 四份期望输出；`--out` 写在技能包旁边的 `output/`（与包同级，别写进包内），跑完可与 `expected/` 对照。
+- 这两组是固定历史样例，只用查询日当天及以前的信息，不是实时数据。只有查**最新交易日**时才需要 Node 与联网的 `fetch.mjs`，也可改用已有的采集 JSON 走 `--input`。
+- 离线样例不需要 `history_npz`、不需要个人路径、不联网、不需要 Node，也不读任何令牌。
 
 ## 0. 先做两件事（都在工作区根执行）
 
@@ -99,7 +116,10 @@ python3 -B "$SK/scripts/history.py" --out "$RUN/04-复盘/案例SR1801" --case S
 - **月差只做观察**：月差清单是观察项，未被验证为可盈利筛选（失败面见 `references/口径与边界.md`）。
 - **样本不是新样本外**：104 个合约月（CU 70、M 17、RB 17；开发 68 + 原留出 36）两段历史都已反复看过，属于旧样本；原留出只作敏感性对照，不构成独立验证。
 - **费用与风险**：历史数字是情景模拟（每腿每次 1bp 费滑假设、日盘开盘成交、每对初始名义 1/6、非复利、未入场记 0），不是真实费率与真实成交；同时展示机会与失败、误报与等待成本；不承诺收益。
-- **数据来源**：只用本机 QuantStudio 已配置的 PandaData 国内数据（走本机 `127.0.0.1`，默认客户端 `~/.local/share/quantstudio-headless/client.mjs`，可用环境变量 `QS_CLIENT_MJS` 指定该文件位置）；不读令牌、不访问外部接口，取不到就报缺口。
+- **数据来源**：只用本机 QuantStudio 已配置的 PandaData 国内数据（走本机 `127.0.0.1`，默认 `http://127.0.0.1:3097`），不访问外部接口、不读令牌，取不到就报缺口。
+  `fetch.mjs` 默认用内置 HTTP 传输直连本机 `/api/pandaMcp/databaseFetch` 与 `/api/pandaMcp/databaseQuery`，**不再默认加载外部 `client.mjs`**。
+  地址优先级 `QS_BASE_URL` / `QUANTSTUDIO_BASE_URL` > `config.json` 的 `baseUrl`（可选）> 缺省 `http://127.0.0.1:3097`，只接受 `http://127.0.0.1:<port>`；
+  仍兼容显式 `QS_CLIENT_MJS` / `QUANTSTUDIO_CLIENT_MJS`。本包不附客户端与令牌，脚本不读令牌。
 
 ## 6. 交付要求
 
@@ -120,3 +140,5 @@ python3 -B "$SK/scripts/history.py" --out "$RUN/04-复盘/案例SR1801" --case S
 | `data/portfolio_summary.csv` | 开发期与原留出汇总对照（B0 / C / C_H / H / UNS） |
 | `data/cases_evidence.csv` | 案例证据（54 条，多来源，含缺失与对照说明） |
 | `references/口径与边界.md` | 术语、时间锚点、阈值、结果与失败面、已知缺口 |
+| `examples/multi-product/` | 固定历史样例：20261222 三品种同日看板（`input.json`、`request.md`、`expected/`） |
+| `examples/cu-gap/` | 固定历史样例：20260923 CU2611 仓单缺报日（`input.json`、`request.md`、`expected/`） |

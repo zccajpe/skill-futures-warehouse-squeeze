@@ -1,0 +1,2653 @@
+{
+ "schema": "futures-warehouse-squeeze/fetch-input/v1",
+ "note": "脱敏历史样例：只保留 scan.py --input 读取的字段；固定历史日期，不是实时数据。",
+ "as_of": {
+  "date": "20261222",
+  "is_trading_day": true
+ },
+ "calendar": {
+  "trading_days": [
+   "20260715",
+   "20260716",
+   "20260717",
+   "20260720",
+   "20260721",
+   "20260722",
+   "20260723",
+   "20260724",
+   "20260727",
+   "20260728",
+   "20260729",
+   "20260730",
+   "20260731",
+   "20260803",
+   "20260804",
+   "20260805",
+   "20260806",
+   "20260807",
+   "20260810",
+   "20260811",
+   "20260812",
+   "20260813",
+   "20260814",
+   "20260817",
+   "20260818",
+   "20260819",
+   "20260820",
+   "20260821",
+   "20260824",
+   "20260825",
+   "20260826",
+   "20260827",
+   "20260828",
+   "20260831",
+   "20260901",
+   "20260902",
+   "20260903",
+   "20260904",
+   "20260907",
+   "20260908",
+   "20260909",
+   "20260910",
+   "20260911",
+   "20260914",
+   "20260915",
+   "20260916",
+   "20260917",
+   "20260918",
+   "20260921",
+   "20260922",
+   "20260923",
+   "20260924",
+   "20260928",
+   "20260929",
+   "20260930",
+   "20261008",
+   "20261009",
+   "20261012",
+   "20261013",
+   "20261014",
+   "20261015",
+   "20261016",
+   "20261019",
+   "20261020",
+   "20261021",
+   "20261022",
+   "20261023",
+   "20261026",
+   "20261027",
+   "20261028",
+   "20261029",
+   "20261030",
+   "20261102",
+   "20261103",
+   "20261104",
+   "20261105",
+   "20261106",
+   "20261109",
+   "20261110",
+   "20261111",
+   "20261112",
+   "20261113",
+   "20261116",
+   "20261117",
+   "20261118",
+   "20261119",
+   "20261120",
+   "20261123",
+   "20261124",
+   "20261125",
+   "20261126",
+   "20261127",
+   "20261130",
+   "20261201",
+   "20261202",
+   "20261203",
+   "20261204",
+   "20261207",
+   "20261208",
+   "20261209",
+   "20261210",
+   "20261211",
+   "20261214",
+   "20261215",
+   "20261216",
+   "20261217",
+   "20261218",
+   "20261221",
+   "20261222",
+   "20261223",
+   "20261224",
+   "20261225",
+   "20261228",
+   "20261229",
+   "20261230",
+   "20261231",
+   "20270104",
+   "20270105",
+   "20270106",
+   "20270107",
+   "20270108",
+   "20270111",
+   "20270112",
+   "20270113",
+   "20270114",
+   "20270115",
+   "20270118",
+   "20270119",
+   "20270120",
+   "20270121",
+   "20270122",
+   "20270125",
+   "20270126",
+   "20270127",
+   "20270128",
+   "20270129",
+   "20270201",
+   "20270202",
+   "20270203",
+   "20270204",
+   "20270215",
+   "20270216",
+   "20270217",
+   "20270218",
+   "20270219",
+   "20270222",
+   "20270223",
+   "20270224",
+   "20270225",
+   "20270226",
+   "20270301",
+   "20270302",
+   "20270303",
+   "20270304",
+   "20270305",
+   "20270308",
+   "20270309",
+   "20270310",
+   "20270311",
+   "20270312",
+   "20270315",
+   "20270316",
+   "20270317",
+   "20270318",
+   "20270319",
+   "20270322",
+   "20270323",
+   "20270324",
+   "20270325",
+   "20270326",
+   "20270329",
+   "20270330",
+   "20270331",
+   "20270401",
+   "20270402",
+   "20270406",
+   "20270407",
+   "20270408",
+   "20270409",
+   "20270412",
+   "20270413",
+   "20270414",
+   "20270415",
+   "20270416",
+   "20270419",
+   "20270420",
+   "20270421",
+   "20270422",
+   "20270423",
+   "20270426",
+   "20270427",
+   "20270428",
+   "20270429",
+   "20270430"
+  ]
+ },
+ "source_summary": {
+  "get_future_warehouse_receipt": {
+   "rows": 288,
+   "first_date": "20260728",
+   "last_date": "20261221",
+   "failed_calls": 0,
+   "errors": []
+  },
+  "get_future_inventory": {
+   "rows": 39,
+   "first_date": "20260924",
+   "last_date": "20261218",
+   "failed_calls": 0,
+   "errors": []
+  },
+  "get_future_daily": {
+   "rows": 120,
+   "first_date": "20261125",
+   "last_date": "20261222",
+   "failed_calls": 0,
+   "errors": []
+  },
+  "get_future_virtual_ratio": {
+   "rows": 54,
+   "first_date": "20261125",
+   "last_date": "20261221",
+   "failed_calls": 0,
+   "errors": []
+  },
+  "get_future_calendar_arbitrage": {
+   "rows": 3,
+   "first_date": "20261222",
+   "last_date": "20261222",
+   "failed_calls": 0,
+   "errors": []
+  }
+ },
+ "gaps": [
+  {
+   "code": "warehouse_receipt_missing_as_of",
+   "scope": "CU",
+   "detail": "20261222 缺报（最后数据日期 20261221）"
+  },
+  {
+   "code": "warehouse_receipt_missing_days",
+   "scope": "CU",
+   "detail": "回看期 100 个交易日中缺 4 日"
+  },
+  {
+   "code": "inventory_latest_before_as_of",
+   "scope": "CU",
+   "detail": "最新库存统计日 20261218，距 20261222 2 个交易日（周期序列，非逐日口径）"
+  },
+  {
+   "code": "virtual_ratio_missing_as_of",
+   "scope": "CU/CU2701.SHF",
+   "detail": "20261222 比值缺报（最后 20261221）"
+  },
+  {
+   "code": "warehouse_receipt_missing_as_of",
+   "scope": "RB",
+   "detail": "20261222 缺报（最后数据日期 20261221）"
+  },
+  {
+   "code": "warehouse_receipt_missing_days",
+   "scope": "RB",
+   "detail": "回看期 100 个交易日中缺 4 日"
+  },
+  {
+   "code": "inventory_latest_before_as_of",
+   "scope": "RB",
+   "detail": "最新库存统计日 20261218，距 20261222 2 个交易日（周期序列，非逐日口径）"
+  },
+  {
+   "code": "virtual_ratio_missing_as_of",
+   "scope": "RB/RB2701.SHF",
+   "detail": "20261222 比值缺报（最后 20261221）"
+  },
+  {
+   "code": "warehouse_receipt_missing_as_of",
+   "scope": "M",
+   "detail": "20261222 缺报（最后数据日期 20261221）"
+  },
+  {
+   "code": "warehouse_receipt_missing_days",
+   "scope": "M",
+   "detail": "回看期 100 个交易日中缺 4 日"
+  },
+  {
+   "code": "inventory_latest_before_as_of",
+   "scope": "M",
+   "detail": "最新库存统计日 20261218，距 20261222 2 个交易日（周期序列，非逐日口径）"
+  },
+  {
+   "code": "virtual_ratio_missing_as_of",
+   "scope": "M/M2701.DCE",
+   "detail": "20261222 比值缺报（最后 20261221）"
+  }
+ ],
+ "products": {
+  "CU": {
+   "pairs": [
+    {
+     "near": "CU2701.SHF",
+     "far": "CU2702.SHF",
+     "delivery": "2027-01",
+     "D": "20261231",
+     "W25": "20261126",
+     "offset_td": -7,
+     "daily": {
+      "rows": [
+       {
+        "date": "20261125",
+        "symbol": "CU2701.SHF",
+        "settlement": 89760,
+        "open_interest": 224057
+       },
+       {
+        "date": "20261125",
+        "symbol": "CU2702.SHF",
+        "settlement": 89350,
+        "open_interest": 127549
+       },
+       {
+        "date": "20261126",
+        "symbol": "CU2701.SHF",
+        "settlement": 88770,
+        "open_interest": 218499
+       },
+       {
+        "date": "20261126",
+        "symbol": "CU2702.SHF",
+        "settlement": 88580,
+        "open_interest": 138502
+       },
+       {
+        "date": "20261127",
+        "symbol": "CU2701.SHF",
+        "settlement": 91820,
+        "open_interest": 199886
+       },
+       {
+        "date": "20261127",
+        "symbol": "CU2702.SHF",
+        "settlement": 91770,
+        "open_interest": 133985
+       },
+       {
+        "date": "20261130",
+        "symbol": "CU2701.SHF",
+        "settlement": 92380,
+        "open_interest": 199340
+       },
+       {
+        "date": "20261130",
+        "symbol": "CU2702.SHF",
+        "settlement": 92020,
+        "open_interest": 138488
+       },
+       {
+        "date": "20261201",
+        "symbol": "CU2701.SHF",
+        "settlement": 91790,
+        "open_interest": 197566
+       },
+       {
+        "date": "20261201",
+        "symbol": "CU2702.SHF",
+        "settlement": 91220,
+        "open_interest": 141948
+       },
+       {
+        "date": "20261202",
+        "symbol": "CU2701.SHF",
+        "settlement": 93010,
+        "open_interest": 194613
+       },
+       {
+        "date": "20261202",
+        "symbol": "CU2702.SHF",
+        "settlement": 92300,
+        "open_interest": 139879
+       },
+       {
+        "date": "20261203",
+        "symbol": "CU2701.SHF",
+        "settlement": 94110,
+        "open_interest": 192024
+       },
+       {
+        "date": "20261203",
+        "symbol": "CU2702.SHF",
+        "settlement": 93530,
+        "open_interest": 137569
+       },
+       {
+        "date": "20261204",
+        "symbol": "CU2701.SHF",
+        "settlement": 93110,
+        "open_interest": 198762
+       },
+       {
+        "date": "20261204",
+        "symbol": "CU2702.SHF",
+        "settlement": 92060,
+        "open_interest": 143289
+       },
+       {
+        "date": "20261207",
+        "symbol": "CU2701.SHF",
+        "settlement": 93390,
+        "open_interest": 198048
+       },
+       {
+        "date": "20261207",
+        "symbol": "CU2702.SHF",
+        "settlement": 91870,
+        "open_interest": 144028
+       },
+       {
+        "date": "20261208",
+        "symbol": "CU2701.SHF",
+        "settlement": 94060,
+        "open_interest": 193653
+       },
+       {
+        "date": "20261208",
+        "symbol": "CU2702.SHF",
+        "settlement": 91880,
+        "open_interest": 138462
+       },
+       {
+        "date": "20261209",
+        "symbol": "CU2701.SHF",
+        "settlement": 93740,
+        "open_interest": 191350
+       },
+       {
+        "date": "20261209",
+        "symbol": "CU2702.SHF",
+        "settlement": 91890,
+        "open_interest": 140201
+       },
+       {
+        "date": "20261210",
+        "symbol": "CU2701.SHF",
+        "settlement": 93690,
+        "open_interest": 192724
+       },
+       {
+        "date": "20261210",
+        "symbol": "CU2702.SHF",
+        "settlement": 92320,
+        "open_interest": 139877
+       },
+       {
+        "date": "20261211",
+        "symbol": "CU2701.SHF",
+        "settlement": 92820,
+        "open_interest": 193450
+       },
+       {
+        "date": "20261211",
+        "symbol": "CU2702.SHF",
+        "settlement": 90880,
+        "open_interest": 148019
+       },
+       {
+        "date": "20261214",
+        "symbol": "CU2701.SHF",
+        "settlement": 91640,
+        "open_interest": 197692
+       },
+       {
+        "date": "20261214",
+        "symbol": "CU2702.SHF",
+        "settlement": 89300,
+        "open_interest": 159282
+       },
+       {
+        "date": "20261215",
+        "symbol": "CU2701.SHF",
+        "settlement": 89690,
+        "open_interest": 191775
+       },
+       {
+        "date": "20261215",
+        "symbol": "CU2702.SHF",
+        "settlement": 87350,
+        "open_interest": 163678
+       },
+       {
+        "date": "20261216",
+        "symbol": "CU2701.SHF",
+        "settlement": 90700,
+        "open_interest": 181605
+       },
+       {
+        "date": "20261216",
+        "symbol": "CU2702.SHF",
+        "settlement": 88130,
+        "open_interest": 160997
+       },
+       {
+        "date": "20261217",
+        "symbol": "CU2701.SHF",
+        "settlement": 92120,
+        "open_interest": 165374
+       },
+       {
+        "date": "20261217",
+        "symbol": "CU2702.SHF",
+        "settlement": 89740,
+        "open_interest": 160937
+       },
+       {
+        "date": "20261218",
+        "symbol": "CU2701.SHF",
+        "settlement": 93120,
+        "open_interest": 154630
+       },
+       {
+        "date": "20261218",
+        "symbol": "CU2702.SHF",
+        "settlement": 91160,
+        "open_interest": 162812
+       },
+       {
+        "date": "20261221",
+        "symbol": "CU2701.SHF",
+        "settlement": 93870,
+        "open_interest": 142243
+       },
+       {
+        "date": "20261221",
+        "symbol": "CU2702.SHF",
+        "settlement": 91760,
+        "open_interest": 165390
+       },
+       {
+        "date": "20261222",
+        "symbol": "CU2701.SHF",
+        "settlement": 94120,
+        "open_interest": 131973
+       },
+       {
+        "date": "20261222",
+        "symbol": "CU2702.SHF",
+        "settlement": 91750,
+        "open_interest": 170331
+       }
+      ]
+     },
+     "virtual_ratio": {
+      "rows": [
+       {
+        "date": "20261125",
+        "ratio": 176.14544025
+       },
+       {
+        "date": "20261126",
+        "ratio": 277.4238192
+       },
+       {
+        "date": "20261127",
+        "ratio": 244.47896282
+       },
+       {
+        "date": "20261130",
+        "ratio": 259.42217595
+       },
+       {
+        "date": "20261201",
+        "ratio": 244.51237624
+       },
+       {
+        "date": "20261202",
+        "ratio": 240.85767327
+       },
+       {
+        "date": "20261203",
+        "ratio": 237.65346535
+       },
+       {
+        "date": "20261207",
+        "ratio": 233.54716981
+       },
+       {
+        "date": "20261208",
+        "ratio": 258.61778846
+       },
+       {
+        "date": "20261209",
+        "ratio": 97.15170593
+       },
+       {
+        "date": "20261210",
+        "ratio": 65.29475539
+       },
+       {
+        "date": "20261211",
+        "ratio": 42.87455674
+       },
+       {
+        "date": "20261214",
+        "ratio": 21.3076094
+       },
+       {
+        "date": "20261215",
+        "ratio": 14.41570449
+       },
+       {
+        "date": "20261216",
+        "ratio": 15.10555297
+       },
+       {
+        "date": "20261217",
+        "ratio": 18.15620746
+       },
+       {
+        "date": "20261218",
+        "ratio": 28.83596897
+       },
+       {
+        "date": "20261221",
+        "ratio": 31.2621978
+       }
+      ]
+     },
+     "calendar_arbitrage": {
+      "value": 2370,
+      "cross_check": {
+       "tolerance": 0.011
+      }
+     }
+    }
+   ],
+   "warehouse_receipt": {
+    "rows": [
+     {
+      "date": "20260728",
+      "wr_lot_quantity": 5384.8
+     },
+     {
+      "date": "20260729",
+      "wr_lot_quantity": 5232.2
+     },
+     {
+      "date": "20260730",
+      "wr_lot_quantity": 5147.4
+     },
+     {
+      "date": "20260731",
+      "wr_lot_quantity": 5112.6
+     },
+     {
+      "date": "20260803",
+      "wr_lot_quantity": 5027.6
+     },
+     {
+      "date": "20260804",
+      "wr_lot_quantity": 4981.4
+     },
+     {
+      "date": "20260805",
+      "wr_lot_quantity": 4745.4
+     },
+     {
+      "date": "20260806",
+      "wr_lot_quantity": 4685.4
+     },
+     {
+      "date": "20260807",
+      "wr_lot_quantity": 4595.4
+     },
+     {
+      "date": "20260810",
+      "wr_lot_quantity": 4610.4
+     },
+     {
+      "date": "20260811",
+      "wr_lot_quantity": 4635.6
+     },
+     {
+      "date": "20260812",
+      "wr_lot_quantity": 4826.2
+     },
+     {
+      "date": "20260813",
+      "wr_lot_quantity": 5441.6
+     },
+     {
+      "date": "20260814",
+      "wr_lot_quantity": 6735.2
+     },
+     {
+      "date": "20260817",
+      "wr_lot_quantity": 11058.4
+     },
+     {
+      "date": "20260818",
+      "wr_lot_quantity": 11624.2
+     },
+     {
+      "date": "20260819",
+      "wr_lot_quantity": 11339.6
+     },
+     {
+      "date": "20260820",
+      "wr_lot_quantity": 10615.8
+     },
+     {
+      "date": "20260821",
+      "wr_lot_quantity": 9221
+     },
+     {
+      "date": "20260824",
+      "wr_lot_quantity": 8220.6
+     },
+     {
+      "date": "20260825",
+      "wr_lot_quantity": 7723.8
+     },
+     {
+      "date": "20260826",
+      "wr_lot_quantity": 6918.2
+     },
+     {
+      "date": "20260827",
+      "wr_lot_quantity": 6442.6
+     },
+     {
+      "date": "20260828",
+      "wr_lot_quantity": 6292.4
+     },
+     {
+      "date": "20260831",
+      "wr_lot_quantity": 6068
+     },
+     {
+      "date": "20260901",
+      "wr_lot_quantity": 5953.2
+     },
+     {
+      "date": "20260902",
+      "wr_lot_quantity": 5903.4
+     },
+     {
+      "date": "20260903",
+      "wr_lot_quantity": 5511.6
+     },
+     {
+      "date": "20260904",
+      "wr_lot_quantity": 5156.2
+     },
+     {
+      "date": "20260907",
+      "wr_lot_quantity": 4663
+     },
+     {
+      "date": "20260908",
+      "wr_lot_quantity": 4282.4
+     },
+     {
+      "date": "20260909",
+      "wr_lot_quantity": 4201.8
+     },
+     {
+      "date": "20260910",
+      "wr_lot_quantity": 4231
+     },
+     {
+      "date": "20260911",
+      "wr_lot_quantity": 4170.8
+     },
+     {
+      "date": "20260914",
+      "wr_lot_quantity": 4369.4
+     },
+     {
+      "date": "20260915",
+      "wr_lot_quantity": 6370
+     },
+     {
+      "date": "20260916",
+      "wr_lot_quantity": 6589
+     },
+     {
+      "date": "20260917",
+      "wr_lot_quantity": 6280
+     },
+     {
+      "date": "20260918",
+      "wr_lot_quantity": 5331
+     },
+     {
+      "date": "20260921",
+      "wr_lot_quantity": 4461.6
+     },
+     {
+      "date": "20260928",
+      "wr_lot_quantity": 2685
+     },
+     {
+      "date": "20260929",
+      "wr_lot_quantity": 2146.4
+     },
+     {
+      "date": "20260930",
+      "wr_lot_quantity": 2002.2
+     },
+     {
+      "date": "20261008",
+      "wr_lot_quantity": 1537.2
+     },
+     {
+      "date": "20261009",
+      "wr_lot_quantity": 1657
+     },
+     {
+      "date": "20261012",
+      "wr_lot_quantity": 1757
+     },
+     {
+      "date": "20261013",
+      "wr_lot_quantity": 1881.4
+     },
+     {
+      "date": "20261014",
+      "wr_lot_quantity": 4691.4
+     },
+     {
+      "date": "20261015",
+      "wr_lot_quantity": 6986.6
+     },
+     {
+      "date": "20261016",
+      "wr_lot_quantity": 7277.2
+     },
+     {
+      "date": "20261019",
+      "wr_lot_quantity": 7082
+     },
+     {
+      "date": "20261020",
+      "wr_lot_quantity": 6593.4
+     },
+     {
+      "date": "20261021",
+      "wr_lot_quantity": 5442.8
+     },
+     {
+      "date": "20261022",
+      "wr_lot_quantity": 4757.4
+     },
+     {
+      "date": "20261023",
+      "wr_lot_quantity": 3811.6
+     },
+     {
+      "date": "20261026",
+      "wr_lot_quantity": 3243.8
+     },
+     {
+      "date": "20261027",
+      "wr_lot_quantity": 2918.6
+     },
+     {
+      "date": "20261028",
+      "wr_lot_quantity": 2524
+     },
+     {
+      "date": "20261029",
+      "wr_lot_quantity": 2269.4
+     },
+     {
+      "date": "20261030",
+      "wr_lot_quantity": 2199.8
+     },
+     {
+      "date": "20261102",
+      "wr_lot_quantity": 2120
+     },
+     {
+      "date": "20261103",
+      "wr_lot_quantity": 1890
+     },
+     {
+      "date": "20261104",
+      "wr_lot_quantity": 1569
+     },
+     {
+      "date": "20261105",
+      "wr_lot_quantity": 1314.8
+     },
+     {
+      "date": "20261106",
+      "wr_lot_quantity": 865.4
+     },
+     {
+      "date": "20261109",
+      "wr_lot_quantity": 568.8
+     },
+     {
+      "date": "20261110",
+      "wr_lot_quantity": 504
+     },
+     {
+      "date": "20261111",
+      "wr_lot_quantity": 504
+     },
+     {
+      "date": "20261112",
+      "wr_lot_quantity": 488.8
+     },
+     {
+      "date": "20261113",
+      "wr_lot_quantity": 454
+     },
+     {
+      "date": "20261116",
+      "wr_lot_quantity": 1067
+     },
+     {
+      "date": "20261117",
+      "wr_lot_quantity": 1366
+     },
+     {
+      "date": "20261118",
+      "wr_lot_quantity": 1481.2
+     },
+     {
+      "date": "20261119",
+      "wr_lot_quantity": 1300.2
+     },
+     {
+      "date": "20261120",
+      "wr_lot_quantity": 1210.6
+     },
+     {
+      "date": "20261123",
+      "wr_lot_quantity": 874.8
+     },
+     {
+      "date": "20261124",
+      "wr_lot_quantity": 790.4
+     },
+     {
+      "date": "20261125",
+      "wr_lot_quantity": 636
+     },
+     {
+      "date": "20261126",
+      "wr_lot_quantity": 393.8
+     },
+     {
+      "date": "20261127",
+      "wr_lot_quantity": 408.8
+     },
+     {
+      "date": "20261130",
+      "wr_lot_quantity": 384.2
+     },
+     {
+      "date": "20261201",
+      "wr_lot_quantity": 404
+     },
+     {
+      "date": "20261202",
+      "wr_lot_quantity": 404
+     },
+     {
+      "date": "20261203",
+      "wr_lot_quantity": 404
+     },
+     {
+      "date": "20261204",
+      "wr_lot_quantity": 404
+     },
+     {
+      "date": "20261207",
+      "wr_lot_quantity": 424
+     },
+     {
+      "date": "20261208",
+      "wr_lot_quantity": 374.4
+     },
+     {
+      "date": "20261209",
+      "wr_lot_quantity": 984.8
+     },
+     {
+      "date": "20261210",
+      "wr_lot_quantity": 1475.8
+     },
+     {
+      "date": "20261211",
+      "wr_lot_quantity": 2256
+     },
+     {
+      "date": "20261214",
+      "wr_lot_quantity": 4639
+     },
+     {
+      "date": "20261215",
+      "wr_lot_quantity": 6651.6
+     },
+     {
+      "date": "20261216",
+      "wr_lot_quantity": 6011.2
+     },
+     {
+      "date": "20261217",
+      "wr_lot_quantity": 4554.2
+     },
+     {
+      "date": "20261218",
+      "wr_lot_quantity": 2681.2
+     },
+     {
+      "date": "20261221",
+      "wr_lot_quantity": 2275
+     }
+    ]
+   },
+   "inventory": {
+    "rows": [
+     {
+      "date": "20260924",
+      "inventory_qty": 1044982
+     },
+     {
+      "date": "20260930",
+      "inventory_qty": 1040821
+     },
+     {
+      "date": "20261009",
+      "inventory_qty": 1056474
+     },
+     {
+      "date": "20261016",
+      "inventory_qty": 1068854
+     },
+     {
+      "date": "20261023",
+      "inventory_qty": 1101218
+     },
+     {
+      "date": "20261030",
+      "inventory_qty": 1095871
+     },
+     {
+      "date": "20261106",
+      "inventory_qty": 1129066
+     },
+     {
+      "date": "20261113",
+      "inventory_qty": 1132353
+     },
+     {
+      "date": "20261120",
+      "inventory_qty": 1137278
+     },
+     {
+      "date": "20261127",
+      "inventory_qty": 1149203
+     },
+     {
+      "date": "20261204",
+      "inventory_qty": 1162918
+     },
+     {
+      "date": "20261211",
+      "inventory_qty": 1172244
+     },
+     {
+      "date": "20261218",
+      "inventory_qty": 1167383
+     }
+    ]
+   }
+  },
+  "RB": {
+   "pairs": [
+    {
+     "near": "RB2701.SHF",
+     "far": "RB2705.SHF",
+     "delivery": "2027-01",
+     "D": "20261231",
+     "W25": "20261126",
+     "offset_td": -7,
+     "daily": {
+      "rows": [
+       {
+        "date": "20261125",
+        "symbol": "RB2701.SHF",
+        "settlement": 3047,
+        "open_interest": 1141219
+       },
+       {
+        "date": "20261125",
+        "symbol": "RB2705.SHF",
+        "settlement": 3007,
+        "open_interest": 974075
+       },
+       {
+        "date": "20261126",
+        "symbol": "RB2701.SHF",
+        "settlement": 3063,
+        "open_interest": 1051398
+       },
+       {
+        "date": "20261126",
+        "symbol": "RB2705.SHF",
+        "settlement": 3017,
+        "open_interest": 1032101
+       },
+       {
+        "date": "20261127",
+        "symbol": "RB2701.SHF",
+        "settlement": 3073,
+        "open_interest": 962499
+       },
+       {
+        "date": "20261127",
+        "symbol": "RB2705.SHF",
+        "settlement": 3029,
+        "open_interest": 1109063
+       },
+       {
+        "date": "20261130",
+        "symbol": "RB2701.SHF",
+        "settlement": 3071,
+        "open_interest": 829322
+       },
+       {
+        "date": "20261130",
+        "symbol": "RB2705.SHF",
+        "settlement": 3042,
+        "open_interest": 1259870
+       },
+       {
+        "date": "20261201",
+        "symbol": "RB2701.SHF",
+        "settlement": 3069,
+        "open_interest": 767412
+       },
+       {
+        "date": "20261201",
+        "symbol": "RB2705.SHF",
+        "settlement": 3043,
+        "open_interest": 1324304
+       },
+       {
+        "date": "20261202",
+        "symbol": "RB2701.SHF",
+        "settlement": 3076,
+        "open_interest": 689403
+       },
+       {
+        "date": "20261202",
+        "symbol": "RB2705.SHF",
+        "settlement": 3053,
+        "open_interest": 1406602
+       },
+       {
+        "date": "20261203",
+        "symbol": "RB2701.SHF",
+        "settlement": 3079,
+        "open_interest": 654042
+       },
+       {
+        "date": "20261203",
+        "symbol": "RB2705.SHF",
+        "settlement": 3053,
+        "open_interest": 1458980
+       },
+       {
+        "date": "20261204",
+        "symbol": "RB2701.SHF",
+        "settlement": 3086,
+        "open_interest": 607354
+       },
+       {
+        "date": "20261204",
+        "symbol": "RB2705.SHF",
+        "settlement": 3059,
+        "open_interest": 1521349
+       },
+       {
+        "date": "20261207",
+        "symbol": "RB2701.SHF",
+        "settlement": 3071,
+        "open_interest": 556485
+       },
+       {
+        "date": "20261207",
+        "symbol": "RB2705.SHF",
+        "settlement": 3035,
+        "open_interest": 1534094
+       },
+       {
+        "date": "20261208",
+        "symbol": "RB2701.SHF",
+        "settlement": 3065,
+        "open_interest": 505893
+       },
+       {
+        "date": "20261208",
+        "symbol": "RB2705.SHF",
+        "settlement": 3024,
+        "open_interest": 1539550
+       },
+       {
+        "date": "20261209",
+        "symbol": "RB2701.SHF",
+        "settlement": 3062,
+        "open_interest": 483725
+       },
+       {
+        "date": "20261209",
+        "symbol": "RB2705.SHF",
+        "settlement": 3022,
+        "open_interest": 1539914
+       },
+       {
+        "date": "20261210",
+        "symbol": "RB2701.SHF",
+        "settlement": 3057,
+        "open_interest": 441335
+       },
+       {
+        "date": "20261210",
+        "symbol": "RB2705.SHF",
+        "settlement": 3010,
+        "open_interest": 1598529
+       },
+       {
+        "date": "20261211",
+        "symbol": "RB2701.SHF",
+        "settlement": 3042,
+        "open_interest": 387163
+       },
+       {
+        "date": "20261211",
+        "symbol": "RB2705.SHF",
+        "settlement": 2982,
+        "open_interest": 1674361
+       },
+       {
+        "date": "20261214",
+        "symbol": "RB2701.SHF",
+        "settlement": 3025,
+        "open_interest": 329258
+       },
+       {
+        "date": "20261214",
+        "symbol": "RB2705.SHF",
+        "settlement": 2950,
+        "open_interest": 1815184
+       },
+       {
+        "date": "20261215",
+        "symbol": "RB2701.SHF",
+        "settlement": 3025,
+        "open_interest": 308918
+       },
+       {
+        "date": "20261215",
+        "symbol": "RB2705.SHF",
+        "settlement": 2941,
+        "open_interest": 1850232
+       },
+       {
+        "date": "20261216",
+        "symbol": "RB2701.SHF",
+        "settlement": 3043,
+        "open_interest": 283157
+       },
+       {
+        "date": "20261216",
+        "symbol": "RB2705.SHF",
+        "settlement": 2963,
+        "open_interest": 1826118
+       },
+       {
+        "date": "20261217",
+        "symbol": "RB2701.SHF",
+        "settlement": 3041,
+        "open_interest": 272658
+       },
+       {
+        "date": "20261217",
+        "symbol": "RB2705.SHF",
+        "settlement": 2966,
+        "open_interest": 1793290
+       },
+       {
+        "date": "20261218",
+        "symbol": "RB2701.SHF",
+        "settlement": 3037,
+        "open_interest": 256698
+       },
+       {
+        "date": "20261218",
+        "symbol": "RB2705.SHF",
+        "settlement": 2959,
+        "open_interest": 1860176
+       },
+       {
+        "date": "20261221",
+        "symbol": "RB2701.SHF",
+        "settlement": 3028,
+        "open_interest": 235749
+       },
+       {
+        "date": "20261221",
+        "symbol": "RB2705.SHF",
+        "settlement": 2952,
+        "open_interest": 1845766
+       },
+       {
+        "date": "20261222",
+        "symbol": "RB2701.SHF",
+        "settlement": 3034,
+        "open_interest": 215473
+       },
+       {
+        "date": "20261222",
+        "symbol": "RB2705.SHF",
+        "settlement": 2942,
+        "open_interest": 1874328
+       }
+      ]
+     },
+     "virtual_ratio": {
+      "rows": [
+       {
+        "date": "20261125",
+        "ratio": 160.47288936
+       },
+       {
+        "date": "20261126",
+        "ratio": 147.84267957
+       },
+       {
+        "date": "20261127",
+        "ratio": 135.3421171
+       },
+       {
+        "date": "20261130",
+        "ratio": 116.61538894
+       },
+       {
+        "date": "20261201",
+        "ratio": 107.90989369
+       },
+       {
+        "date": "20261202",
+        "ratio": 96.94063221
+       },
+       {
+        "date": "20261203",
+        "ratio": 91.96833343
+       },
+       {
+        "date": "20261207",
+        "ratio": 78.25032342
+       },
+       {
+        "date": "20261208",
+        "ratio": 71.1363125
+       },
+       {
+        "date": "20261209",
+        "ratio": 50.85632281
+       },
+       {
+        "date": "20261210",
+        "ratio": 46.39965936
+       },
+       {
+        "date": "20261211",
+        "ratio": 40.70429791
+       },
+       {
+        "date": "20261214",
+        "ratio": 33.55803335
+       },
+       {
+        "date": "20261215",
+        "ratio": 36.40032503
+       },
+       {
+        "date": "20261216",
+        "ratio": 33.34554148
+       },
+       {
+        "date": "20261217",
+        "ratio": 33.05754262
+       },
+       {
+        "date": "20261218",
+        "ratio": 99.49534884
+       },
+       {
+        "date": "20261221",
+        "ratio": 30.93818898
+       }
+      ]
+     },
+     "calendar_arbitrage": {
+      "value": 92,
+      "cross_check": {
+       "tolerance": 0.011
+      }
+     }
+    }
+   ],
+   "warehouse_receipt": {
+    "rows": [
+     {
+      "date": "20260728",
+      "wr_lot_quantity": 8806.6
+     },
+     {
+      "date": "20260729",
+      "wr_lot_quantity": 8806.6
+     },
+     {
+      "date": "20260730",
+      "wr_lot_quantity": 8959
+     },
+     {
+      "date": "20260731",
+      "wr_lot_quantity": 8959
+     },
+     {
+      "date": "20260803",
+      "wr_lot_quantity": 8809.4
+     },
+     {
+      "date": "20260804",
+      "wr_lot_quantity": 8809.4
+     },
+     {
+      "date": "20260805",
+      "wr_lot_quantity": 8809.4
+     },
+     {
+      "date": "20260806",
+      "wr_lot_quantity": 9140.3
+     },
+     {
+      "date": "20260807",
+      "wr_lot_quantity": 9140.3
+     },
+     {
+      "date": "20260810",
+      "wr_lot_quantity": 9621.5
+     },
+     {
+      "date": "20260811",
+      "wr_lot_quantity": 9771.2
+     },
+     {
+      "date": "20260812",
+      "wr_lot_quantity": 9771.2
+     },
+     {
+      "date": "20260813",
+      "wr_lot_quantity": 9561.7
+     },
+     {
+      "date": "20260814",
+      "wr_lot_quantity": 9561.7
+     },
+     {
+      "date": "20260817",
+      "wr_lot_quantity": 9561.7
+     },
+     {
+      "date": "20260818",
+      "wr_lot_quantity": 9561.7
+     },
+     {
+      "date": "20260819",
+      "wr_lot_quantity": 9561.7
+     },
+     {
+      "date": "20260820",
+      "wr_lot_quantity": 8394.5
+     },
+     {
+      "date": "20260821",
+      "wr_lot_quantity": 8728.7
+     },
+     {
+      "date": "20260824",
+      "wr_lot_quantity": 9553
+     },
+     {
+      "date": "20260825",
+      "wr_lot_quantity": 9553
+     },
+     {
+      "date": "20260826",
+      "wr_lot_quantity": 9553
+     },
+     {
+      "date": "20260827",
+      "wr_lot_quantity": 10034
+     },
+     {
+      "date": "20260828",
+      "wr_lot_quantity": 10034
+     },
+     {
+      "date": "20260831",
+      "wr_lot_quantity": 10430.8
+     },
+     {
+      "date": "20260901",
+      "wr_lot_quantity": 11980.1
+     },
+     {
+      "date": "20260902",
+      "wr_lot_quantity": 12966.2
+     },
+     {
+      "date": "20260903",
+      "wr_lot_quantity": 12966.2
+     },
+     {
+      "date": "20260904",
+      "wr_lot_quantity": 13454.6
+     },
+     {
+      "date": "20260907",
+      "wr_lot_quantity": 13454.6
+     },
+     {
+      "date": "20260908",
+      "wr_lot_quantity": 13454.6
+     },
+     {
+      "date": "20260909",
+      "wr_lot_quantity": 13454.6
+     },
+     {
+      "date": "20260910",
+      "wr_lot_quantity": 13454.6
+     },
+     {
+      "date": "20260911",
+      "wr_lot_quantity": 13454.6
+     },
+     {
+      "date": "20260914",
+      "wr_lot_quantity": 14308.2
+     },
+     {
+      "date": "20260915",
+      "wr_lot_quantity": 14308.2
+     },
+     {
+      "date": "20260916",
+      "wr_lot_quantity": 14247.2
+     },
+     {
+      "date": "20260917",
+      "wr_lot_quantity": 14833.2
+     },
+     {
+      "date": "20260918",
+      "wr_lot_quantity": 11211.2
+     },
+     {
+      "date": "20260921",
+      "wr_lot_quantity": 11121.7
+     },
+     {
+      "date": "20260928",
+      "wr_lot_quantity": 12331.2
+     },
+     {
+      "date": "20260929",
+      "wr_lot_quantity": 12545.3
+     },
+     {
+      "date": "20260930",
+      "wr_lot_quantity": 12545.3
+     },
+     {
+      "date": "20261008",
+      "wr_lot_quantity": 11823
+     },
+     {
+      "date": "20261009",
+      "wr_lot_quantity": 11701.8
+     },
+     {
+      "date": "20261012",
+      "wr_lot_quantity": 11338.2
+     },
+     {
+      "date": "20261013",
+      "wr_lot_quantity": 11744.7
+     },
+     {
+      "date": "20261014",
+      "wr_lot_quantity": 11744.7
+     },
+     {
+      "date": "20261015",
+      "wr_lot_quantity": 11744.7
+     },
+     {
+      "date": "20261016",
+      "wr_lot_quantity": 11744.7
+     },
+     {
+      "date": "20261019",
+      "wr_lot_quantity": 11506.1
+     },
+     {
+      "date": "20261020",
+      "wr_lot_quantity": 6892.5
+     },
+     {
+      "date": "20261021",
+      "wr_lot_quantity": 6892.5
+     },
+     {
+      "date": "20261022",
+      "wr_lot_quantity": 6892.5
+     },
+     {
+      "date": "20261023",
+      "wr_lot_quantity": 6892.5
+     },
+     {
+      "date": "20261026",
+      "wr_lot_quantity": 6892.5
+     },
+     {
+      "date": "20261027",
+      "wr_lot_quantity": 6892.5
+     },
+     {
+      "date": "20261028",
+      "wr_lot_quantity": 5722.5
+     },
+     {
+      "date": "20261029",
+      "wr_lot_quantity": 5722.5
+     },
+     {
+      "date": "20261030",
+      "wr_lot_quantity": 5722.5
+     },
+     {
+      "date": "20261102",
+      "wr_lot_quantity": 5722.5
+     },
+     {
+      "date": "20261103",
+      "wr_lot_quantity": 5722.5
+     },
+     {
+      "date": "20261104",
+      "wr_lot_quantity": 5573.1
+     },
+     {
+      "date": "20261105",
+      "wr_lot_quantity": 5573.1
+     },
+     {
+      "date": "20261106",
+      "wr_lot_quantity": 5573.1
+     },
+     {
+      "date": "20261109",
+      "wr_lot_quantity": 5573.1
+     },
+     {
+      "date": "20261110",
+      "wr_lot_quantity": 5573.1
+     },
+     {
+      "date": "20261111",
+      "wr_lot_quantity": 5573.1
+     },
+     {
+      "date": "20261112",
+      "wr_lot_quantity": 5301.8
+     },
+     {
+      "date": "20261113",
+      "wr_lot_quantity": 5301.8
+     },
+     {
+      "date": "20261116",
+      "wr_lot_quantity": 5571.8
+     },
+     {
+      "date": "20261117",
+      "wr_lot_quantity": 5571.8
+     },
+     {
+      "date": "20261118",
+      "wr_lot_quantity": 5571.8
+     },
+     {
+      "date": "20261119",
+      "wr_lot_quantity": 3555.8
+     },
+     {
+      "date": "20261120",
+      "wr_lot_quantity": 3555.8
+     },
+     {
+      "date": "20261123",
+      "wr_lot_quantity": 3555.8
+     },
+     {
+      "date": "20261124",
+      "wr_lot_quantity": 3555.8
+     },
+     {
+      "date": "20261125",
+      "wr_lot_quantity": 3555.8
+     },
+     {
+      "date": "20261126",
+      "wr_lot_quantity": 3555.8
+     },
+     {
+      "date": "20261127",
+      "wr_lot_quantity": 3555.8
+     },
+     {
+      "date": "20261130",
+      "wr_lot_quantity": 3555.8
+     },
+     {
+      "date": "20261201",
+      "wr_lot_quantity": 3555.8
+     },
+     {
+      "date": "20261202",
+      "wr_lot_quantity": 3555.8
+     },
+     {
+      "date": "20261203",
+      "wr_lot_quantity": 3555.8
+     },
+     {
+      "date": "20261204",
+      "wr_lot_quantity": 3555.8
+     },
+     {
+      "date": "20261207",
+      "wr_lot_quantity": 3555.8
+     },
+     {
+      "date": "20261208",
+      "wr_lot_quantity": 3555.8
+     },
+     {
+      "date": "20261209",
+      "wr_lot_quantity": 4755.8
+     },
+     {
+      "date": "20261210",
+      "wr_lot_quantity": 4755.8
+     },
+     {
+      "date": "20261211",
+      "wr_lot_quantity": 4755.8
+     },
+     {
+      "date": "20261214",
+      "wr_lot_quantity": 4905.8
+     },
+     {
+      "date": "20261215",
+      "wr_lot_quantity": 4245.8
+     },
+     {
+      "date": "20261216",
+      "wr_lot_quantity": 4245.8
+     },
+     {
+      "date": "20261217",
+      "wr_lot_quantity": 4123.9
+     },
+     {
+      "date": "20261218",
+      "wr_lot_quantity": 1290
+     },
+     {
+      "date": "20261221",
+      "wr_lot_quantity": 3810
+     }
+    ]
+   },
+   "inventory": {
+    "rows": [
+     {
+      "date": "20260925",
+      "inventory_qty": 592.07
+     },
+     {
+      "date": "20261002",
+      "inventory_qty": 566.15
+     },
+     {
+      "date": "20261009",
+      "inventory_qty": 596.84
+     },
+     {
+      "date": "20261016",
+      "inventory_qty": 548.46
+     },
+     {
+      "date": "20261023",
+      "inventory_qty": 522.16
+     },
+     {
+      "date": "20261030",
+      "inventory_qty": 497.27
+     },
+     {
+      "date": "20261106",
+      "inventory_qty": 482.37
+     },
+     {
+      "date": "20261113",
+      "inventory_qty": 466.04
+     },
+     {
+      "date": "20261120",
+      "inventory_qty": 460.37
+     },
+     {
+      "date": "20261127",
+      "inventory_qty": 458.25
+     },
+     {
+      "date": "20261204",
+      "inventory_qty": 450.29
+     },
+     {
+      "date": "20261211",
+      "inventory_qty": 448.42
+     },
+     {
+      "date": "20261218",
+      "inventory_qty": 446.48
+     }
+    ]
+   }
+  },
+  "M": {
+   "pairs": [
+    {
+     "near": "M2701.DCE",
+     "far": "M2705.DCE",
+     "delivery": "2027-01",
+     "D": "20261231",
+     "W25": "20261126",
+     "offset_td": -7,
+     "daily": {
+      "rows": [
+       {
+        "date": "20261125",
+        "symbol": "M2701.DCE",
+        "settlement": 3110,
+        "open_interest": 1765598
+       },
+       {
+        "date": "20261125",
+        "symbol": "M2705.DCE",
+        "settlement": 2829,
+        "open_interest": 1189186
+       },
+       {
+        "date": "20261126",
+        "symbol": "M2701.DCE",
+        "settlement": 3127,
+        "open_interest": 1699193
+       },
+       {
+        "date": "20261126",
+        "symbol": "M2705.DCE",
+        "settlement": 2844,
+        "open_interest": 1171484
+       },
+       {
+        "date": "20261127",
+        "symbol": "M2701.DCE",
+        "settlement": 3159,
+        "open_interest": 1677772
+       },
+       {
+        "date": "20261127",
+        "symbol": "M2705.DCE",
+        "settlement": 2870,
+        "open_interest": 1192387
+       },
+       {
+        "date": "20261130",
+        "symbol": "M2701.DCE",
+        "settlement": 3190,
+        "open_interest": 1648033
+       },
+       {
+        "date": "20261130",
+        "symbol": "M2705.DCE",
+        "settlement": 2898,
+        "open_interest": 1207975
+       },
+       {
+        "date": "20261201",
+        "symbol": "M2701.DCE",
+        "settlement": 3205,
+        "open_interest": 1615867
+       },
+       {
+        "date": "20261201",
+        "symbol": "M2705.DCE",
+        "settlement": 2909,
+        "open_interest": 1223191
+       },
+       {
+        "date": "20261202",
+        "symbol": "M2701.DCE",
+        "settlement": 3225,
+        "open_interest": 1579656
+       },
+       {
+        "date": "20261202",
+        "symbol": "M2705.DCE",
+        "settlement": 2934,
+        "open_interest": 1280496
+       },
+       {
+        "date": "20261203",
+        "symbol": "M2701.DCE",
+        "settlement": 3236,
+        "open_interest": 1537332
+       },
+       {
+        "date": "20261203",
+        "symbol": "M2705.DCE",
+        "settlement": 2939,
+        "open_interest": 1297842
+       },
+       {
+        "date": "20261204",
+        "symbol": "M2701.DCE",
+        "settlement": 3201,
+        "open_interest": 1455977
+       },
+       {
+        "date": "20261204",
+        "symbol": "M2705.DCE",
+        "settlement": 2914,
+        "open_interest": 1307761
+       },
+       {
+        "date": "20261207",
+        "symbol": "M2701.DCE",
+        "settlement": 3169,
+        "open_interest": 1403916
+       },
+       {
+        "date": "20261207",
+        "symbol": "M2705.DCE",
+        "settlement": 2897,
+        "open_interest": 1350675
+       },
+       {
+        "date": "20261208",
+        "symbol": "M2701.DCE",
+        "settlement": 3156,
+        "open_interest": 1363547
+       },
+       {
+        "date": "20261208",
+        "symbol": "M2705.DCE",
+        "settlement": 2897,
+        "open_interest": 1393930
+       },
+       {
+        "date": "20261209",
+        "symbol": "M2701.DCE",
+        "settlement": 3177,
+        "open_interest": 1306512
+       },
+       {
+        "date": "20261209",
+        "symbol": "M2705.DCE",
+        "settlement": 2912,
+        "open_interest": 1459358
+       },
+       {
+        "date": "20261210",
+        "symbol": "M2701.DCE",
+        "settlement": 3191,
+        "open_interest": 1192953
+       },
+       {
+        "date": "20261210",
+        "symbol": "M2705.DCE",
+        "settlement": 2932,
+        "open_interest": 1587707
+       },
+       {
+        "date": "20261211",
+        "symbol": "M2701.DCE",
+        "settlement": 3169,
+        "open_interest": 1063772
+       },
+       {
+        "date": "20261211",
+        "symbol": "M2705.DCE",
+        "settlement": 2919,
+        "open_interest": 1668886
+       },
+       {
+        "date": "20261214",
+        "symbol": "M2701.DCE",
+        "settlement": 3144,
+        "open_interest": 974448
+       },
+       {
+        "date": "20261214",
+        "symbol": "M2705.DCE",
+        "settlement": 2895,
+        "open_interest": 1751927
+       },
+       {
+        "date": "20261215",
+        "symbol": "M2701.DCE",
+        "settlement": 3103,
+        "open_interest": 871902
+       },
+       {
+        "date": "20261215",
+        "symbol": "M2705.DCE",
+        "settlement": 2857,
+        "open_interest": 1836489
+       },
+       {
+        "date": "20261216",
+        "symbol": "M2701.DCE",
+        "settlement": 3066,
+        "open_interest": 701172
+       },
+       {
+        "date": "20261216",
+        "symbol": "M2705.DCE",
+        "settlement": 2841,
+        "open_interest": 1877179
+       },
+       {
+        "date": "20261217",
+        "symbol": "M2701.DCE",
+        "settlement": 3066,
+        "open_interest": 556168
+       },
+       {
+        "date": "20261217",
+        "symbol": "M2705.DCE",
+        "settlement": 2848,
+        "open_interest": 1948108
+       },
+       {
+        "date": "20261218",
+        "symbol": "M2701.DCE",
+        "settlement": 3114,
+        "open_interest": 413899
+       },
+       {
+        "date": "20261218",
+        "symbol": "M2705.DCE",
+        "settlement": 2896,
+        "open_interest": 1912208
+       },
+       {
+        "date": "20261221",
+        "symbol": "M2701.DCE",
+        "settlement": 3132,
+        "open_interest": 314228
+       },
+       {
+        "date": "20261221",
+        "symbol": "M2705.DCE",
+        "settlement": 2936,
+        "open_interest": 1963733
+       },
+       {
+        "date": "20261222",
+        "symbol": "M2701.DCE",
+        "settlement": 3161,
+        "open_interest": 248633
+       },
+       {
+        "date": "20261222",
+        "symbol": "M2705.DCE",
+        "settlement": 2972,
+        "open_interest": 2000661
+       }
+      ]
+     },
+     "virtual_ratio": {
+      "rows": [
+       {
+        "date": "20261125",
+        "ratio": 20.08689618
+       },
+       {
+        "date": "20261126",
+        "ratio": 22.91685324
+       },
+       {
+        "date": "20261127",
+        "ratio": 25.00479895
+       },
+       {
+        "date": "20261201",
+        "ratio": 92.86591954
+       },
+       {
+        "date": "20261202",
+        "ratio": 36.8819986
+       },
+       {
+        "date": "20261203",
+        "ratio": 23.31763992
+       },
+       {
+        "date": "20261204",
+        "ratio": 19.17525352
+       },
+       {
+        "date": "20261207",
+        "ratio": 15.69849044
+       },
+       {
+        "date": "20261208",
+        "ratio": 15.24708711
+       },
+       {
+        "date": "20261209",
+        "ratio": 14.60932573
+       },
+       {
+        "date": "20261210",
+        "ratio": 12.50081735
+       },
+       {
+        "date": "20261211",
+        "ratio": 11.1471445
+       },
+       {
+        "date": "20261214",
+        "ratio": 10.21112858
+       },
+       {
+        "date": "20261215",
+        "ratio": 9.13656083
+       },
+       {
+        "date": "20261216",
+        "ratio": 7.34750079
+       },
+       {
+        "date": "20261217",
+        "ratio": 5.82802054
+       },
+       {
+        "date": "20261218",
+        "ratio": 4.33720004
+       },
+       {
+        "date": "20261221",
+        "ratio": 3.29275909
+       }
+      ]
+     },
+     "calendar_arbitrage": {
+      "value": 189,
+      "cross_check": {
+       "tolerance": 0.011
+      }
+     }
+    }
+   ],
+   "warehouse_receipt": {
+    "rows": [
+     {
+      "date": "20260728",
+      "wr_lot_quantity": 40213
+     },
+     {
+      "date": "20260729",
+      "wr_lot_quantity": 32628
+     },
+     {
+      "date": "20260730",
+      "wr_lot_quantity": 25706
+     },
+     {
+      "date": "20260731",
+      "wr_lot_quantity": 0
+     },
+     {
+      "date": "20260803",
+      "wr_lot_quantity": 13075
+     },
+     {
+      "date": "20260804",
+      "wr_lot_quantity": 20600
+     },
+     {
+      "date": "20260805",
+      "wr_lot_quantity": 25100
+     },
+     {
+      "date": "20260806",
+      "wr_lot_quantity": 25100
+     },
+     {
+      "date": "20260807",
+      "wr_lot_quantity": 25100
+     },
+     {
+      "date": "20260810",
+      "wr_lot_quantity": 25100
+     },
+     {
+      "date": "20260811",
+      "wr_lot_quantity": 25100
+     },
+     {
+      "date": "20260812",
+      "wr_lot_quantity": 28270
+     },
+     {
+      "date": "20260813",
+      "wr_lot_quantity": 28270
+     },
+     {
+      "date": "20260814",
+      "wr_lot_quantity": 31270
+     },
+     {
+      "date": "20260817",
+      "wr_lot_quantity": 31270
+     },
+     {
+      "date": "20260818",
+      "wr_lot_quantity": 31270
+     },
+     {
+      "date": "20260819",
+      "wr_lot_quantity": 31270
+     },
+     {
+      "date": "20260820",
+      "wr_lot_quantity": 31120
+     },
+     {
+      "date": "20260821",
+      "wr_lot_quantity": 31120
+     },
+     {
+      "date": "20260824",
+      "wr_lot_quantity": 31120
+     },
+     {
+      "date": "20260825",
+      "wr_lot_quantity": 31120
+     },
+     {
+      "date": "20260826",
+      "wr_lot_quantity": 31120
+     },
+     {
+      "date": "20260827",
+      "wr_lot_quantity": 31120
+     },
+     {
+      "date": "20260828",
+      "wr_lot_quantity": 31120
+     },
+     {
+      "date": "20260831",
+      "wr_lot_quantity": 33620
+     },
+     {
+      "date": "20260901",
+      "wr_lot_quantity": 33420
+     },
+     {
+      "date": "20260902",
+      "wr_lot_quantity": 33420
+     },
+     {
+      "date": "20260903",
+      "wr_lot_quantity": 33420
+     },
+     {
+      "date": "20260904",
+      "wr_lot_quantity": 35520
+     },
+     {
+      "date": "20260907",
+      "wr_lot_quantity": 37520
+     },
+     {
+      "date": "20260908",
+      "wr_lot_quantity": 43220
+     },
+     {
+      "date": "20260909",
+      "wr_lot_quantity": 44220
+     },
+     {
+      "date": "20260910",
+      "wr_lot_quantity": 44439
+     },
+     {
+      "date": "20260911",
+      "wr_lot_quantity": 44439
+     },
+     {
+      "date": "20260914",
+      "wr_lot_quantity": 44439
+     },
+     {
+      "date": "20260915",
+      "wr_lot_quantity": 44439
+     },
+     {
+      "date": "20260916",
+      "wr_lot_quantity": 44439
+     },
+     {
+      "date": "20260917",
+      "wr_lot_quantity": 44439
+     },
+     {
+      "date": "20260918",
+      "wr_lot_quantity": 47439
+     },
+     {
+      "date": "20260921",
+      "wr_lot_quantity": 47439
+     },
+     {
+      "date": "20260928",
+      "wr_lot_quantity": 47939
+     },
+     {
+      "date": "20260929",
+      "wr_lot_quantity": 47939
+     },
+     {
+      "date": "20260930",
+      "wr_lot_quantity": 47939
+     },
+     {
+      "date": "20261008",
+      "wr_lot_quantity": 47939
+     },
+     {
+      "date": "20261009",
+      "wr_lot_quantity": 47939
+     },
+     {
+      "date": "20261012",
+      "wr_lot_quantity": 47939
+     },
+     {
+      "date": "20261013",
+      "wr_lot_quantity": 52939
+     },
+     {
+      "date": "20261014",
+      "wr_lot_quantity": 52939
+     },
+     {
+      "date": "20261015",
+      "wr_lot_quantity": 52939
+     },
+     {
+      "date": "20261016",
+      "wr_lot_quantity": 52939
+     },
+     {
+      "date": "20261019",
+      "wr_lot_quantity": 52939
+     },
+     {
+      "date": "20261020",
+      "wr_lot_quantity": 52939
+     },
+     {
+      "date": "20261021",
+      "wr_lot_quantity": 52939
+     },
+     {
+      "date": "20261022",
+      "wr_lot_quantity": 52939
+     },
+     {
+      "date": "20261023",
+      "wr_lot_quantity": 52939
+     },
+     {
+      "date": "20261026",
+      "wr_lot_quantity": 52939
+     },
+     {
+      "date": "20261027",
+      "wr_lot_quantity": 52939
+     },
+     {
+      "date": "20261028",
+      "wr_lot_quantity": 52939
+     },
+     {
+      "date": "20261029",
+      "wr_lot_quantity": 52939
+     },
+     {
+      "date": "20261030",
+      "wr_lot_quantity": 52939
+     },
+     {
+      "date": "20261102",
+      "wr_lot_quantity": 52929
+     },
+     {
+      "date": "20261103",
+      "wr_lot_quantity": 52929
+     },
+     {
+      "date": "20261104",
+      "wr_lot_quantity": 52899
+     },
+     {
+      "date": "20261105",
+      "wr_lot_quantity": 52749
+     },
+     {
+      "date": "20261106",
+      "wr_lot_quantity": 52633
+     },
+     {
+      "date": "20261109",
+      "wr_lot_quantity": 52473
+     },
+     {
+      "date": "20261110",
+      "wr_lot_quantity": 52323
+     },
+     {
+      "date": "20261111",
+      "wr_lot_quantity": 51952
+     },
+     {
+      "date": "20261112",
+      "wr_lot_quantity": 51845
+     },
+     {
+      "date": "20261113",
+      "wr_lot_quantity": 51615
+     },
+     {
+      "date": "20261116",
+      "wr_lot_quantity": 51290
+     },
+     {
+      "date": "20261117",
+      "wr_lot_quantity": 51160
+     },
+     {
+      "date": "20261118",
+      "wr_lot_quantity": 48596
+     },
+     {
+      "date": "20261119",
+      "wr_lot_quantity": 46193
+     },
+     {
+      "date": "20261120",
+      "wr_lot_quantity": 45559
+     },
+     {
+      "date": "20261123",
+      "wr_lot_quantity": 45055
+     },
+     {
+      "date": "20261124",
+      "wr_lot_quantity": 44300
+     },
+     {
+      "date": "20261125",
+      "wr_lot_quantity": 43949
+     },
+     {
+      "date": "20261126",
+      "wr_lot_quantity": 37073
+     },
+     {
+      "date": "20261127",
+      "wr_lot_quantity": 33549
+     },
+     {
+      "date": "20261130",
+      "wr_lot_quantity": 0
+     },
+     {
+      "date": "20261201",
+      "wr_lot_quantity": 8700
+     },
+     {
+      "date": "20261202",
+      "wr_lot_quantity": 21415
+     },
+     {
+      "date": "20261203",
+      "wr_lot_quantity": 32965
+     },
+     {
+      "date": "20261204",
+      "wr_lot_quantity": 37965
+     },
+     {
+      "date": "20261207",
+      "wr_lot_quantity": 44715
+     },
+     {
+      "date": "20261208",
+      "wr_lot_quantity": 44715
+     },
+     {
+      "date": "20261209",
+      "wr_lot_quantity": 44715
+     },
+     {
+      "date": "20261210",
+      "wr_lot_quantity": 47715
+     },
+     {
+      "date": "20261211",
+      "wr_lot_quantity": 47715
+     },
+     {
+      "date": "20261214",
+      "wr_lot_quantity": 47715
+     },
+     {
+      "date": "20261215",
+      "wr_lot_quantity": 47715
+     },
+     {
+      "date": "20261216",
+      "wr_lot_quantity": 47715
+     },
+     {
+      "date": "20261217",
+      "wr_lot_quantity": 47715
+     },
+     {
+      "date": "20261218",
+      "wr_lot_quantity": 47715
+     },
+     {
+      "date": "20261221",
+      "wr_lot_quantity": 47715
+     }
+    ]
+   },
+   "inventory": {
+    "rows": [
+     {
+      "date": "20260925",
+      "inventory_qty": 114.24
+     },
+     {
+      "date": "20261002",
+      "inventory_qty": 117.99
+     },
+     {
+      "date": "20261009",
+      "inventory_qty": 96.18
+     },
+     {
+      "date": "20261016",
+      "inventory_qty": 97.9
+     },
+     {
+      "date": "20261023",
+      "inventory_qty": 118.64
+     },
+     {
+      "date": "20261030",
+      "inventory_qty": 123.59
+     },
+     {
+      "date": "20261106",
+      "inventory_qty": 118.69
+     },
+     {
+      "date": "20261113",
+      "inventory_qty": 110.13
+     },
+     {
+      "date": "20261120",
+      "inventory_qty": 103.24
+     },
+     {
+      "date": "20261127",
+      "inventory_qty": 100.28
+     },
+     {
+      "date": "20261204",
+      "inventory_qty": 102.04
+     },
+     {
+      "date": "20261211",
+      "inventory_qty": 100.69
+     },
+     {
+      "date": "20261218",
+      "inventory_qty": 103.42
+     }
+    ]
+   }
+  }
+ }
+}

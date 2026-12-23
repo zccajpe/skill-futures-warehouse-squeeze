@@ -11,9 +11,10 @@
  *   --out       必填，新 JSON 路径（后续 python 扫描读取）
  *
  * 数据源: 本机 QuantStudio 官方 RPC pandaMcp/databaseFetch + pandaMcp/databaseQuery（PandaData 国内数据）。
- *   客户端: 默认 os.homedir()/.local/share/quantstudio-headless/client.mjs，
- *           可用环境变量 QS_CLIENT_MJS 指定该 client.mjs 位置；
- *           同目录 config.json 只取 baseUrl，且必须为 http://127.0.0.1:<port>；不读 sessionId、不碰令牌、不附副本。
+ *   传输: 默认用 Node 内置 fetch 直连本机（POST ${baseUrl}/api/<endpoint>），不加载外部模块，无新依赖。
+ *         地址优先级 QS_BASE_URL / QUANTSTUDIO_BASE_URL > config.json 的 baseUrl > 缺省 http://127.0.0.1:3097，
+ *         只接受 http://127.0.0.1:<port>（1-65535，可带末尾 /）；不读 sessionId、不碰令牌、不附副本。
+ *         仍兼容显式 QS_CLIENT_MJS / QUANTSTUDIO_CLIENT_MJS，但仅显式指定时才 import 该模块，不默认加载。
  *
  * 口径要点（与既有研究一致）:
  *   D       = 交割月前一月最后交易日（交易日历 SH；逐月核验 D 所在月是否完整）
@@ -40,6 +41,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import { randomUUID } from 'node:crypto';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { setTimeout as sleep } from 'node:timers/promises';
 
@@ -72,7 +74,7 @@ const LIMITS = {
   inventoryStaleTradingDays: 20,
   pageLimit: 5000, maxPages: 200,
   xarbTolerance: 0.011,
-  rpcTries: 2, retryDelayMs: 1200,
+  rpcTries: 2, retryDelayMs: 1200, rpcTimeoutMs: 20000,
   maxErrorEntries: 20,
 };
 const RULES = {
@@ -174,34 +176,115 @@ function safeError(err) {
 }
 const isFatalError = err => /reauth|unauthor|401|permission|forbidden|EPERM|EACCES/i.test(String(err && err.message)) || err?.status === 401;
 
-// ---------------------------------------------------------------- 官方 RPC（只用 baseUrl）
+// ---------------------------------------------------------------- 本机 QuantStudio RPC（内置 fetch，不默认加载外部模块）
+const RPC_ENDPOINTS = new Set(['pandaMcp/databaseFetch', 'pandaMcp/databaseQuery']);
+const DEFAULT_BASE_URL = 'http://127.0.0.1:3097';
+const HOME_CONFIG = path.join(os.homedir(), '.local/share/quantstudio-headless/config.json');
+const BASE_URL_RE = /^http:\/\/127\.0\.0\.1:([1-9]\d{0,4})\/?$/;
 let rpcFn = null;
 let baseUrl = '';
 let clientInfo = null;
 
-async function initClient() {
-  const explicit = process.env.QS_CLIENT_MJS || process.env.QUANTSTUDIO_CLIENT_MJS || '';
-  const clientPath = explicit
-    ? path.resolve(explicit)
-    : path.join(os.homedir(), '.local/share/quantstudio-headless/client.mjs');
-  if (!fs.existsSync(clientPath)) throw new Error(`找不到 QuantStudio client.mjs: ${clientPath}`);
-  const cfgCandidates = [
-    path.join(path.dirname(clientPath), 'config.json'),
-    path.join(os.homedir(), '.local/share/quantstudio-headless/config.json'),
-  ];
-  const cfgPath = cfgCandidates.find(p => fs.existsSync(p));
-  if (!cfgPath) throw new Error('找不到本机 QuantStudio config.json');
+/** 只接受 http://127.0.0.1:<port>（1-65535，可带末尾 /）；拒绝其他主机、凭据、路径、查询与片段。 */
+function normalizeBaseUrl(raw, source) {
+  const text = String(raw ?? '').trim();
+  const hint = '只接受 http://127.0.0.1:<port>（1-65535），不接受其他主机、凭据、路径、查询或片段';
+  if (!text) throw new Error(`${source} 为空：需为 http://127.0.0.1:<port>`);
+  const m = BASE_URL_RE.exec(text);
+  if (!m) throw new Error(`${source} 不合法（${hint}）`);   // 不回显输入原文，避免带出查询串或凭据
+  const port = Number(m[1]);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error(`${source} 端口超出 1-65535：${port}`);
+  return `http://127.0.0.1:${port}`;
+}
+
+/** 读 config.json 的 baseUrl（只取 baseUrl 一个字段，不读、不打印其他字段）。 */
+function configBaseUrl(cfgPath) {
   let cfg;
-  try { cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8')); } catch { throw new Error('config.json 无法解析'); }
-  const url = new URL(String(cfg.baseUrl || ''));
-  if (url.protocol !== 'http:' || url.hostname !== '127.0.0.1' || !url.port) {
-    throw new Error('config.json baseUrl 必须为 http://127.0.0.1:<port>');
+  try { cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8')); } catch { throw new Error(`config.json 无法解析：${cfgPath}`); }
+  const raw = cfg && typeof cfg.baseUrl === 'string' ? cfg.baseUrl : '';
+  if (!raw) throw new Error(`config.json 缺少 baseUrl：${cfgPath}`);
+  return normalizeBaseUrl(raw, 'config.json 的 baseUrl');
+}
+
+/** 内置最小 HTTP 传输：POST ${baseUrl}/api/<endpoint>，校验协议帧后取 result.value；禁止重定向。 */
+async function builtinRpc(endpoint, args) {
+  if (!RPC_ENDPOINTS.has(endpoint)) throw new Error(`不允许的 RPC 端点：${endpoint}`);
+  const rpcId = randomUUID();
+  let res;
+  try {
+    res = await fetch(`${baseUrl}/api/${endpoint}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ type: 'client-request', rpcId, method: endpoint, payload: { args } }),
+      redirect: 'error',
+      signal: AbortSignal.timeout(LIMITS.rpcTimeoutMs),
+    });
+  } catch (err) {
+    const name = err?.name || '';
+    if (name === 'TimeoutError' || name === 'AbortError') {
+      throw new Error(`${endpoint} 连接本机 QuantStudio 超时（>${LIMITS.rpcTimeoutMs}ms）：确认 QuantStudio 正在运行，且已在 设置 → PandaData 登录`);
+    }
+    if (/redirect/i.test(String(err?.cause?.message || ''))) {
+      throw new Error(`${endpoint} 收到重定向，已按策略拒绝跟随：${baseUrl} 应为本机 QuantStudio 地址`);
+    }
+    const why = {
+      ECONNREFUSED: '本机端口未监听', ENOTFOUND: '地址解析失败', ETIMEDOUT: '连接超时',
+      ECONNRESET: '连接被重置', ECONNABORTED: '连接中断', EHOSTUNREACH: '主机不可达', EPIPE: '连接已断开',
+    }[String(err?.cause?.code || '')] || '网络不可用';
+    throw new Error(`${endpoint} 无法连接本机 QuantStudio（${baseUrl}）：确认 QuantStudio 正在运行（${why}）`);
   }
-  baseUrl = cfg.baseUrl.replace(/\/+$/, '');
-  const mod = await import(pathToFileURL(clientPath).href);
-  if (typeof mod.rpc !== 'function') throw new Error('client.mjs 未导出 rpc');
-  rpcFn = mod.rpc;
-  clientInfo = { baseUrl, clientFrom: explicit ? 'env' : 'default', config: cfgPath };
+  if (!res.ok) {
+    const hint = res.status === 401 || res.status === 403
+      ? '未登录或无权限，请在 QuantStudio 设置 → PandaData 完成登录'
+      : res.status === 404 ? '该端点在当前 QuantStudio 不可用' : '本机服务返回错误';
+    throw Object.assign(new Error(`${endpoint} HTTP ${res.status}：${hint}`), { status: res.status });
+  }
+  let frame;
+  try { frame = await res.json(); } catch { throw new Error(`${endpoint} 响应不是合法 JSON：${baseUrl} 可能不是本机 QuantStudio`); }
+  if (frame?.type !== 'server-response' || frame?.rpcId !== rpcId || typeof frame?.result?.ok !== 'boolean') {
+    throw new Error(`${endpoint} 响应帧不匹配（type/rpcId/result）：${baseUrl} 可能不是本机 QuantStudio`);
+  }
+  if (frame.result.ok !== true) {
+    const raw = `${frame.result.error?.code ?? ''} ${frame.result.error?.message ?? ''}`.toLowerCase();
+    if (/reauth|unauthor|session|401|登录/.test(raw)) {
+      throw new Error(`${endpoint} 需要重新登录（reauth_required）：请在 QuantStudio 设置 → PandaData 重新登录后再试`);
+    }
+    if (/data_permission|permission|forbidden|not allowed|403/.test(raw)) {
+      throw new Error(`${endpoint} 无权限（permission_denied）：请在 QuantStudio 确认 PandaData 数据权限`);
+    }
+    throw new Error(`${endpoint} 返回错误（普通错误，已省略原始细节）：请在本机 QuantStudio 查看该数据源状态`);
+  }
+  return frame.result.value;
+}
+
+async function initClient() {
+  const envBase = process.env.QS_BASE_URL || process.env.QUANTSTUDIO_BASE_URL || '';
+  const envClient = process.env.QS_CLIENT_MJS || process.env.QUANTSTUDIO_CLIENT_MJS || '';
+  if (envBase) {
+    // 1) 显式 base URL：内置传输，优先级最高
+    const envBaseName = process.env.QS_BASE_URL ? 'QS_BASE_URL' : 'QUANTSTUDIO_BASE_URL';
+    baseUrl = normalizeBaseUrl(envBase, envBaseName);
+    rpcFn = (_ctx, endpoint, args) => builtinRpc(endpoint, args);
+    clientInfo = { baseUrl, clientFrom: 'env-base-url', transport: 'builtin', config: null };
+    return clientInfo;
+  }
+  if (envClient) {
+    // 2) 显式 client.mjs：保留旧兼容，仅显式指定时才 import
+    const clientPath = path.resolve(envClient);
+    if (!fs.existsSync(clientPath)) throw new Error(`QS_CLIENT_MJS 指向的文件不存在：${clientPath}`);
+    const cfgPath = [path.join(path.dirname(clientPath), 'config.json'), HOME_CONFIG].find(p => fs.existsSync(p));
+    baseUrl = cfgPath ? configBaseUrl(cfgPath) : DEFAULT_BASE_URL;
+    const mod = await import(pathToFileURL(clientPath).href);
+    if (typeof mod.rpc !== 'function') throw new Error('client.mjs 未导出 rpc');
+    rpcFn = mod.rpc;
+    clientInfo = { baseUrl, clientFrom: 'env-client', transport: 'external-module', config: cfgPath || null };
+    return clientInfo;
+  }
+  // 3) 可选本机 config.json 的 baseUrl；缺省内置传输 + 默认地址
+  const cfgPath = fs.existsSync(HOME_CONFIG) ? HOME_CONFIG : null;
+  baseUrl = cfgPath ? configBaseUrl(cfgPath) : DEFAULT_BASE_URL;
+  rpcFn = (_ctx, endpoint, args) => builtinRpc(endpoint, args);
+  clientInfo = { baseUrl, clientFrom: cfgPath ? 'config' : 'default', transport: 'builtin', config: cfgPath };
   return clientInfo;
 }
 
@@ -764,7 +847,7 @@ async function main() {
     request: {
       date: args.date, date_source: explicitDate ? 'explicit' : 'shanghai_today',
       products: scanProducts, contracts: args.contracts, out: args.out,
-      client: { baseUrl: client.baseUrl, client_source: client.clientFrom, rpc: 'pandaMcp/databaseFetch+databaseQuery' },
+      client: { baseUrl: client.baseUrl, client_source: client.clientFrom, transport: client.transport, rpc: 'pandaMcp/databaseFetch+databaseQuery' },
     },
     rules: RULES,
     limits: LIMITS,
