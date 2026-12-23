@@ -1,0 +1,17 @@
+# 运行产物（不要提交）
+output/
+runs/
+*.log
+
+# Python 运行期文件
+__pycache__/
+*.py[cod]
+
+# 解压出来的 Release 附件（本地验证用，不入库）
+*.zip
+/ws-*/
+
+# 系统与编辑器
+.DS_Store
+.idea/
+.vscode/
